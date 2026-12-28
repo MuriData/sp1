@@ -30,7 +30,7 @@ impl SP1Stdin {
     /// Read a value from the buffer.
     pub fn read<T: DeserializeOwned>(&mut self) -> T {
         let result: T =
-            bincode::deserialize(&self.buffer[self.ptr]).expect("failed to deserialize");
+            sp1_codec::decode(&self.buffer[self.ptr]).expect("failed to deserialize");
         self.ptr += 1;
         result
     }
@@ -44,7 +44,7 @@ impl SP1Stdin {
     /// Write a value to the buffer.
     pub fn write<T: Serialize>(&mut self, data: &T) {
         let mut tmp = Vec::new();
-        bincode::serialize_into(&mut tmp, data).expect("serialization failed");
+        sp1_codec::write(&mut tmp, data).expect("serialization failed");
         self.buffer.push(tmp);
     }
 
@@ -78,7 +78,7 @@ impl SP1Stdin {
 //         S: serde::Serializer,
 //     {
 //         if serializer.is_human_readable() {
-//             let bytes = bincode::serialize(proof).unwrap();
+//             let bytes = sp1_codec::encode(proof).unwrap();
 //             let hex_bytes = hex::encode(bytes);
 //             serializer.serialize_str(&hex_bytes)
 //         } else {
@@ -95,7 +95,7 @@ impl SP1Stdin {
 //         if deserializer.is_human_readable() {
 //             let hex_bytes = String::deserialize(deserializer).unwrap();
 //             let bytes = hex::decode(hex_bytes).unwrap();
-//             let proof = bincode::deserialize(&bytes).map_err(serde::de::Error::custom)?;
+//             let proof = sp1_codec::decode(&bytes).map_err(serde::de::Error::custom)?;
 //             Ok(proof)
 //         } else {
 //             MachineProof::<SC>::deserialize(deserializer)

@@ -70,5 +70,5 @@ pub fn get_input(program: &str, param: &str) -> SP1Stdin {
     }
     let bytes = std::fs::read("stdin.bin").unwrap();
     std::fs::remove_file("stdin.bin").unwrap();
-    bincode::deserialize(&bytes).expect("failed to deserialize stdin")
+    sp1_codec::decode(&bytes).expect("failed to deserialize stdin")
 }

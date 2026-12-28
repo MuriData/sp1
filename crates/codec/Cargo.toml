@@ -1,0 +1,16 @@
+[package]
+name = "sp1-codec"
+description = "SP1 fixed-width wire encoding for proofs, guest I/O and executor messages"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+bincode-next = { version = "3.2.1", default-features = false, features = ["std", "serde"] }
+serde.workspace = true
+
+[lints]
+workspace = true

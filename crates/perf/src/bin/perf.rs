@@ -78,7 +78,7 @@ async fn main() {
     );
     let elf = &Elf::Dynamic(std::fs::read(args.program).expect("failed to read program").into());
     let stdin = std::fs::read(args.stdin).expect("failed to read stdin");
-    let stdin = &bincode::deserialize::<SP1Stdin>(&stdin).expect("failed to deserialize stdin");
+    let stdin = &sp1_codec::decode::<SP1Stdin>(&stdin).expect("failed to deserialize stdin");
 
     let performance_reports = match args.mode {
         ProverMode::Cpu => {

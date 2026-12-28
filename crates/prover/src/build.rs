@@ -57,7 +57,7 @@ async fn get_or_create_plonk_artifacts_dev_build_dir(
     }
 
     // Try downloading pre-built artifacts from S3.
-    let serialized_vk = bincode::serialize(template_vk)?;
+    let serialized_vk = sp1_codec::encode(template_vk)?;
     let artifact_name = format!("{}-plonk-dev", hex_prefix(sha256_hash(&serialized_vk)));
     match try_download_dev_artifacts_from_s3(&artifact_name, &dev_dir).await {
         Ok(()) => return Ok(dev_dir),
@@ -90,7 +90,7 @@ async fn get_or_create_groth16_artifacts_dev_build_dir(
     }
 
     // Try downloading pre-built artifacts from S3.
-    let serialized_vk = bincode::serialize(template_vk)?;
+    let serialized_vk = sp1_codec::encode(template_vk)?;
     let artifact_name = format!("{}-groth16-dev", hex_prefix(sha256_hash(&serialized_vk)));
     match try_download_dev_artifacts_from_s3(&artifact_name, &dev_dir).await {
         Ok(()) => return Ok(dev_dir),
@@ -153,7 +153,7 @@ fn try_build_groth16_bn254_artifacts_dev(
 pub(crate) fn plonk_bn254_artifacts_dev_dir(
     template_vk: &MachineVerifyingKey<SP1OuterGlobalContext>,
 ) -> Result<PathBuf> {
-    let serialized_vk = bincode::serialize(template_vk)?;
+    let serialized_vk = sp1_codec::encode(template_vk)?;
     let vk_hash_prefix = hex_prefix(sha256_hash(&serialized_vk));
     let home_dir = dirs::home_dir().ok_or_else(|| anyhow!("home directory not found"))?;
     Ok(home_dir.join(".sp1").join("circuits").join(format!("{vk_hash_prefix}-plonk-dev")))
@@ -163,7 +163,7 @@ pub(crate) fn plonk_bn254_artifacts_dev_dir(
 pub(crate) fn groth16_bn254_artifacts_dev_dir(
     template_vk: &MachineVerifyingKey<SP1OuterGlobalContext>,
 ) -> Result<PathBuf> {
-    let serialized_vk = bincode::serialize(template_vk)?;
+    let serialized_vk = sp1_codec::encode(template_vk)?;
     let vk_hash_prefix = hex_prefix(sha256_hash(&serialized_vk));
     let home_dir = dirs::home_dir().ok_or_else(|| anyhow!("home directory not found"))?;
     Ok(home_dir.join(".sp1").join("circuits").join(format!("{vk_hash_prefix}-groth16-dev")))
@@ -821,9 +821,9 @@ mod tests {
         let wrap_vk = wrapped_proof.vk;
         let wrapped_proof = wrapped_proof.proof;
 
-        let wrap_vk_bytes = bincode::serialize(&wrap_vk).expect("failed to serialize wrap_vk");
+        let wrap_vk_bytes = sp1_codec::encode(&wrap_vk).expect("failed to serialize wrap_vk");
         let wrapped_proof_bytes =
-            bincode::serialize(&wrapped_proof).expect("failed to serialize wrapped_proof");
+            sp1_codec::encode(&wrapped_proof).expect("failed to serialize wrapped_proof");
 
         #[cfg(feature = "mprotect")]
         let (vk_path, proof_path) = ("wrap_vk_mprotect.bin", "wrapped_proof_mprotect.bin");
@@ -851,7 +851,7 @@ mod tests {
         // Check that the wrap vk is the same as the one included in the binary.
         let client_wrap_vk = client.wrap_vk().clone();
         let expected_wrap_vk =
-            bincode::deserialize(WRAP_VK_BYTES).expect("failed to deserialize WRAP_VK_BYTES");
+            sp1_codec::decode(WRAP_VK_BYTES).expect("failed to deserialize WRAP_VK_BYTES");
         assert_eq!(client_wrap_vk, expected_wrap_vk);
     }
 

@@ -173,7 +173,7 @@ impl MinimalExecutorRunner {
             let send_result = {
                 let stdin = child.stdin.take().expect("open stdin");
                 let mut writer = BufWriter::new(stdin);
-                match bincode::serialize_into(&mut writer, &self.input) {
+                match sp1_codec::write(&mut writer, &self.input) {
                     Ok(()) => writer.flush().map_err(|e| e.to_string()),
                     Err(e) => Err(e.to_string()),
                 }
@@ -278,7 +278,7 @@ impl MinimalExecutorRunner {
 
         // Read stdout before waiting to avoid a pipe-fill deadlock; a crashed child
         // closes the pipe (EOF) rather than blocking.
-        let output: Result<Output, _> = bincode::deserialize_from(&mut stdout_reader);
+        let output: Result<Output, _> = sp1_codec::read(&mut stdout_reader);
         let status = child.wait().expect("wait for child to exit");
         monitor.stop.store(true, Ordering::SeqCst);
         log_thread.join().expect("wait for log thread to finish");

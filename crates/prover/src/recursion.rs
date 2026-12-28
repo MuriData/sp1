@@ -92,7 +92,7 @@ impl RecursionVks {
 
     fn from_file(path: PathBuf, max_compose_arity: usize, vk_verification: bool) -> Self {
         let file = std::fs::File::open(path).expect("failed to open vk map file");
-        let map = bincode::deserialize_from(file).expect("failed to deserialize vk map");
+        let map = sp1_codec::read(file).expect("failed to deserialize vk map");
         Self::from_map(map, max_compose_arity, vk_verification)
     }
 
@@ -105,7 +105,7 @@ impl RecursionVks {
             return Self::from_file(path, max_compose_arity, vk_verification);
         }
 
-        let map = bincode::deserialize(Self::RECURSION_VK_MAP_BYTES)
+        let map = sp1_codec::decode(Self::RECURSION_VK_MAP_BYTES)
             .expect("failed to deserialize vk map");
         Self::from_map(map, max_compose_arity, vk_verification)
     }

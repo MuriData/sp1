@@ -90,7 +90,7 @@ impl SP1Verifier {
         let wrap = CpuSP1ProverComponents::wrap_verifier();
 
         // Get the wrap vk from the associated constant.
-        let wrap_vk = bincode::deserialize(WRAP_VK_BYTES).unwrap();
+        let wrap_vk = sp1_codec::decode(WRAP_VK_BYTES).unwrap();
 
         Self { core, compress, shrink, wrap, recursion_vks, shrink_vk: None, wrap_vk }
     }
@@ -928,6 +928,6 @@ mod tests {
     #[test]
     fn wrap_vk_bytes_deserialize() {
         let _vk: MachineVerifyingKey<SP1OuterGlobalContext> =
-            bincode::deserialize(WRAP_VK_BYTES).expect("WRAP_VK_BYTES failed to deserialize");
+            sp1_codec::decode(WRAP_VK_BYTES).expect("WRAP_VK_BYTES failed to deserialize");
     }
 }

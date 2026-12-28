@@ -83,7 +83,7 @@ fn test_using_too_much_memory() {
 
 #[test]
 fn test_clks_should_be_available_while_running() {
-    use bincode::serialize;
+    use sp1_codec::encode;
 
     let program = Program::from(&KECCAK256_ELF).unwrap();
     let program = Arc::new(program);
@@ -131,7 +131,7 @@ fn test_clks_should_be_available_while_running() {
 #[test]
 #[allow(clippy::print_stdout)] // prints a cost-vs-chunk-count table under `--nocapture`
 fn test_gas_depends_on_chunk_threshold() {
-    use bincode::serialize;
+    use sp1_codec::encode;
     use sp1_core_executor::{GasEstimatingVMEnum, SP1CoreOpts};
 
     let program = Arc::new(Program::from(&KECCAK256_ELF).expect("parse program"));

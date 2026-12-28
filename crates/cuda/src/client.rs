@@ -180,7 +180,7 @@ impl CudaClientInner {
         stream: &mut UnixStream,
         request: Request,
     ) -> Result<(), CudaClientError> {
-        let request_bytes = bincode::serialize(&request).map_err(CudaClientError::Serialize)?;
+        let request_bytes = sp1_codec::encode(&request).map_err(CudaClientError::Serialize)?;
 
         let len_le = (request_bytes.len() as u32).to_le_bytes();
         stream.write_all(&len_le).await.map_err(CudaClientError::Write)?;
@@ -201,7 +201,7 @@ impl CudaClientInner {
         stream.read_exact(&mut response_bytes).await.map_err(CudaClientError::Read)?;
 
         let response =
-            bincode::deserialize(&response_bytes).map_err(CudaClientError::Deserialize)?;
+            sp1_codec::decode(&response_bytes).map_err(CudaClientError::Deserialize)?;
 
         Ok(response)
     }

@@ -47,19 +47,19 @@ impl CudaClientError {
         Self::new_with_ctx(CudaClientErrorVariant::Connect(err), ctx)
     }
 
-    pub const fn Serialize(err: bincode::Error) -> Self {
+    pub const fn Serialize(err: sp1_codec::EncodeError) -> Self {
         Self::new(CudaClientErrorVariant::Serialize(err))
     }
 
-    pub fn new_serialize(err: bincode::Error, ctx: &str) -> Self {
+    pub fn new_serialize(err: sp1_codec::EncodeError, ctx: &str) -> Self {
         Self::new_with_ctx(CudaClientErrorVariant::Serialize(err), ctx)
     }
 
-    pub const fn Deserialize(err: bincode::Error) -> Self {
+    pub const fn Deserialize(err: sp1_codec::DecodeError) -> Self {
         Self::new(CudaClientErrorVariant::Deserialize(err))
     }
 
-    pub fn new_deserialize(err: bincode::Error, ctx: &str) -> Self {
+    pub fn new_deserialize(err: sp1_codec::DecodeError, ctx: &str) -> Self {
         Self::new_with_ctx(CudaClientErrorVariant::Deserialize(err), ctx)
     }
 
@@ -134,10 +134,10 @@ pub enum CudaClientErrorVariant {
     Connect(IoError),
 
     #[error("Failed to serialize the request: {0:?}")]
-    Serialize(bincode::Error),
+    Serialize(sp1_codec::EncodeError),
 
     #[error("Failed to deserialize the response: {0:?}")]
-    Deserialize(bincode::Error),
+    Deserialize(sp1_codec::DecodeError),
 
     #[error("Failed to write the request: {0:?}")]
     Write(IoError),

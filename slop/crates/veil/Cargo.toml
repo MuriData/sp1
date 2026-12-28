@@ -31,7 +31,7 @@ itertools = { workspace = true }
 thiserror = { workspace = true }
 rand = { workspace = true }
 derive-where = { workspace = true }
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 slop-utils = { workspace = true }
 
 [dev-dependencies]

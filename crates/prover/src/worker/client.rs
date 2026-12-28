@@ -103,7 +103,7 @@ impl<T: DeserializeOwned> MessageReceiver<T> {
     /// Receive and deserialize the next message, returning `None` when the channel is closed.
     pub async fn recv(&mut self) -> Option<T> {
         let bytes = self.rx.recv().await?;
-        Some(bincode::deserialize(&bytes).expect("failed to deserialize message channel payload"))
+        Some(sp1_codec::decode(&bytes).expect("failed to deserialize message channel payload"))
     }
 }
 

@@ -11,7 +11,7 @@ categories = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 serde = { workspace = true, features = ["derive", "rc"] }
 serde_json = { workspace = true }
 itertools = { workspace = true }

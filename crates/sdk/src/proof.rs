@@ -90,7 +90,7 @@ impl SP1ProofWithPublicValues {
 
     /// Saves the proof to a path.
     pub fn save(&self, path: impl AsRef<Path>) -> Result<()> {
-        bincode::serialize_into(
+        sp1_codec::write(
             File::create(path.as_ref()).with_context(|| {
                 format!("failed to create file for saving proof: {}", path.as_ref().display())
             })?,
@@ -103,7 +103,7 @@ impl SP1ProofWithPublicValues {
     pub fn load(path: impl AsRef<Path>) -> Result<Self> {
         // Try to load a [`Self`] from the file.
         let maybe_this: Result<Self> =
-            bincode::deserialize_from(File::open(path.as_ref()).with_context(|| {
+            sp1_codec::read(File::open(path.as_ref()).with_context(|| {
                 format!("failed to open file for loading proof: {}", path.as_ref().display())
             })?)
             .map_err(Into::into);
@@ -115,7 +115,7 @@ impl SP1ProofWithPublicValues {
                 // If the file does not contain a [`Self`], try to load a [`ProofFromNetwork`]
                 // instead.
                 let maybe_proof_from_network: Result<ProofFromNetwork> =
-                    bincode::deserialize_from(File::open(path.as_ref()).with_context(|| {
+                    sp1_codec::read(File::open(path.as_ref()).with_context(|| {
                         format!(
                             "failed to open file for loading proof: {}",
                             path.as_ref().display()
@@ -423,9 +423,9 @@ mod tests {
             tee_proof: None,
         };
 
-        let round_trip_bytes = bincode::serialize(&round_trip).unwrap();
+        let round_trip_bytes = sp1_codec::encode(&round_trip).unwrap();
 
-        bincode::deserialize::<SP1ProofWithPublicValues>(&round_trip_bytes).unwrap();
+        sp1_codec::decode::<SP1ProofWithPublicValues>(&round_trip_bytes).unwrap();
 
         let _ = ProofFromNetwork {
             proof: SP1Proof::Core(vec![]),
@@ -433,7 +433,7 @@ mod tests {
             sp1_version: String::new(),
         };
 
-        let _ = bincode::deserialize::<ProofFromNetwork>(&round_trip_bytes).unwrap();
+        let _ = sp1_codec::decode::<ProofFromNetwork>(&round_trip_bytes).unwrap();
     }
 
     #[tokio::test]

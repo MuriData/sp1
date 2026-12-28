@@ -346,7 +346,7 @@ where
                     let (record, deferred_record, is_precompile) = match record {
                         TraceData::Core(chunk_bytes) => {
                             let chunk: TraceChunk =
-                                bincode::deserialize(&chunk_bytes).map_err(|e| {
+                                sp1_codec::decode(&chunk_bytes).map_err(|e| {
                                     TaskError::Fatal(anyhow::anyhow!(
                                         "failed to deserialize chunk: {}",
                                         e
@@ -587,13 +587,13 @@ where
             std::fs::create_dir_all(&path).ok();
 
             if idx.is_multiple_of(*frequency) {
-                let record_bytes = bincode::serialize(&record).expect("failed to serialize record");
+                let record_bytes = sp1_codec::encode(&record).expect("failed to serialize record");
                 std::fs::write(path.join(format!("record_{idx:04}.bin")), &record_bytes)
                     .expect("failed to write record");
 
                 if idx == 0 {
                     let vk_bytes =
-                        bincode::serialize(&common_input.vk.vk).expect("failed to serialize vk");
+                        sp1_codec::encode(&common_input.vk.vk).expect("failed to serialize vk");
                     std::fs::write(path.join("vk.bin"), &vk_bytes).expect("failed to write vk");
                 }
 

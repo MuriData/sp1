@@ -93,7 +93,7 @@ fn run_prove(args: ProveArgs) {
         _ => panic!("Unsupported system: {}", args.system),
     };
     let mut file = File::create(&args.output_path).unwrap();
-    bincode::serialize_into(&mut file, &proof).unwrap();
+    sp1_codec::write(&mut file, &proof).unwrap();
 }
 
 fn prove_plonk_bn254(data_dir: &str, witness_path: &str) -> ProofBn254 {

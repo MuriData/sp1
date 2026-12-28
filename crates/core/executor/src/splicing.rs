@@ -866,8 +866,8 @@ mod tests {
         trace.set_last_mem_reads_idx(2);
         trace.set_last_clk(2);
 
-        let serialized = bincode::serialize(&trace).unwrap();
-        let deserialized: TraceChunk = bincode::deserialize(&serialized).unwrap();
+        let serialized = sp1_codec::encode(&trace).unwrap();
+        let deserialized: TraceChunk = sp1_codec::decode(&serialized).unwrap();
 
         let expected = TraceChunk {
             start_registers: [2; 32],

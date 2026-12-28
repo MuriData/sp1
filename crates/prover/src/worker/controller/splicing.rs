@@ -346,7 +346,7 @@ where
 {
     async fn call(&self, input: SendSpliceTask) -> Result<(), ExecutionError> {
         let SendSpliceTask { chunk, range } = input;
-        let chunk_bytes = await_blocking(|| bincode::serialize(&chunk))
+        let chunk_bytes = await_blocking(|| sp1_codec::encode(&chunk))
             .await
             .map_err(|_| ExecutionError::Other("chunk serialization failed".to_string()))?
             .map_err(|e| ExecutionError::Other(e.to_string()))?;

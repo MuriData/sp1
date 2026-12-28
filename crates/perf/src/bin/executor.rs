@@ -209,7 +209,7 @@ pub fn get_program_and_input(program: String, param: String, local: bool) -> (Ve
     if local {
         let program = std::fs::read(&program).unwrap();
         let stdin = std::fs::read(&param).unwrap();
-        let stdin: SP1Stdin = bincode::deserialize(&stdin).unwrap();
+        let stdin: SP1Stdin = sp1_codec::decode(&stdin).unwrap();
 
         return (program, stdin);
     }
@@ -248,7 +248,7 @@ pub fn get_program_and_input(program: String, param: String, local: bool) -> (Ve
     let stdin_path = "stdin.bin";
     let program = std::fs::read(program_path).unwrap();
     let stdin = std::fs::read(stdin_path).unwrap();
-    let stdin: SP1Stdin = bincode::deserialize(&stdin).unwrap();
+    let stdin: SP1Stdin = sp1_codec::decode(&stdin).unwrap();
 
     // remove the files
     std::fs::remove_file(program_path).unwrap();

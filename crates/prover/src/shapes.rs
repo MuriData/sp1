@@ -100,7 +100,7 @@ pub enum VkBuildError {
     #[error("IO error: {0}")]
     IO(#[from] std::io::Error),
     #[error("Serialization error: {0}")]
-    Bincode(#[from] bincode::Error),
+    Encode(#[from] sp1_codec::EncodeError),
 }
 
 impl SP1NormalizeInputShape {
@@ -1103,7 +1103,7 @@ mod tests {
         // Create the file to store the vk map.
         let mut file = File::create(vk_map_path.clone()).unwrap();
 
-        bincode::serialize_into(&mut file, &result.vk_map).unwrap();
+        sp1_codec::write(&mut file, &result.vk_map).unwrap();
 
         // Build a new prover that performs the vk verification check using the built vk map.
         let node = SP1LocalNodeBuilder::from_worker_client_builder(
@@ -1150,7 +1150,7 @@ mod tests {
     fn test_vk_map_shape_count() {
         let reference_bytes: &[u8] = include_bytes!("vk_map.bin");
         let reference: BTreeMap<[SP1Field; DIGEST_SIZE], usize> =
-            bincode::deserialize(reference_bytes)
+            sp1_codec::decode(reference_bytes)
                 .expect("failed to deserialize crates/prover/src/vk_map.bin");
 
         let machine = RiscvAir::<SP1Field>::machine();
@@ -1206,7 +1206,7 @@ mod tests {
         // Load the frozen reference vk_map from main.
         let reference_bytes: &[u8] = include_bytes!("vk_map.bin");
         let reference: BTreeMap<[SP1Field; DIGEST_SIZE], usize> =
-            bincode::deserialize(reference_bytes)
+            sp1_codec::decode(reference_bytes)
                 .expect("failed to deserialize crates/prover/src/vk_map.bin");
         let reference_keys: BTreeSet<[SP1Field; DIGEST_SIZE]> = reference.keys().copied().collect();
 

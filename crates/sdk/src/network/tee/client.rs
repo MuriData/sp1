@@ -19,7 +19,11 @@ pub enum ClientError {
 
     /// An error occurred while parsing the response.
     #[error("Failed to parse response: {0}")]
-    Parse(#[from] bincode::Error),
+    Parse(#[from] sp1_codec::DecodeError),
+
+    /// An error occurred while encoding the request.
+    #[error("Failed to encode request: {0}")]
+    Encode(#[from] sp1_codec::EncodeError),
 
     /// An error occurred while decoding the event.
     #[error("Failed to decode event: {0}")]
@@ -72,7 +76,7 @@ impl Client {
             .client
             .post(format!("{}/execute", self.url))
             .header("X-SP1-Tee-Version", SP1_TEE_VERSION)
-            .body(bincode::serialize(&request)?)
+            .body(sp1_codec::encode(&request)?)
             .send()
             .await?
             .bytes_stream()
@@ -82,7 +86,7 @@ impl Client {
                     // The event is a hex encoded payload, which we decode and then deserialize.
                     let decoded = hex::decode(&event.data)?;
 
-                    Ok(bincode::deserialize(&decoded)?)
+                    Ok(sp1_codec::decode(&decoded)?)
                 }
                 Err(e) => Err(ClientError::Event(e)),
             })
@@ -136,6 +140,6 @@ impl Client {
             .bytes()
             .await?;
 
-        bincode::deserialize(&response).map_err(ClientError::Parse)
+        sp1_codec::decode(&response).map_err(ClientError::Parse)
     }
 }

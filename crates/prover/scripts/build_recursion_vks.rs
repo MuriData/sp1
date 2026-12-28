@@ -40,5 +40,5 @@ async fn main() {
     // Create the file to store the vk map.
     let mut file = File::create(build_dir.join("vk_map.bin")).unwrap();
 
-    bincode::serialize_into(&mut file, &result.vk_map).unwrap();
+    sp1_codec::write(&mut file, &result.vk_map).unwrap();
 }

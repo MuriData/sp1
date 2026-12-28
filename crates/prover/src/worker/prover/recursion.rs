@@ -247,7 +247,7 @@ impl<C: SP1ProverComponents>
                     {
                         let mut file =
                             std::fs::File::create(record_write_dir.join("max_arity_input.bin"))?;
-                        let input_bytes = bincode::serialize(&input)?;
+                        let input_bytes = sp1_codec::encode(&input)?;
                         file.write_all(&input_bytes)?;
                         RECORDS_WRITTEN.store(true, std::sync::atomic::Ordering::Relaxed);
                     }
@@ -595,7 +595,7 @@ impl<A: ArtifactClient, C: SP1ProverComponents> SP1RecursionProver<A, C> {
                 config.clone(),
             ));
 
-            let expected_wrap_vk = bincode::deserialize(WRAP_VK_BYTES).unwrap();
+            let expected_wrap_vk = sp1_codec::decode(WRAP_VK_BYTES).unwrap();
             let wrap_prover_init = WrapProverInit {
                 wrap_air_prover: wrap_air_prover_init,
                 config: config.clone(),
@@ -1104,7 +1104,7 @@ impl<C: SP1ProverComponents> ShrinkProver<C> {
                 if !SHRINK_RECORDS_WRITTEN.load(std::sync::atomic::Ordering::Relaxed) {
                     let mut file = std::fs::File::create(record_write_dir.join("shrink_input.bin"))
                         .map_err(|e| TaskError::Fatal(e.into()))?;
-                    let input_bytes = bincode::serialize(&shrink_input)
+                    let input_bytes = sp1_codec::encode(&shrink_input)
                         .map_err(|e| TaskError::Fatal(e.into()))?;
                     file.write_all(&input_bytes).map_err(|e| TaskError::Fatal(e.into()))?;
                     SHRINK_RECORDS_WRITTEN.store(true, std::sync::atomic::Ordering::Relaxed);

@@ -524,8 +524,8 @@ mod ser {
             mem_reads,
         };
 
-        let serialized = bincode::serialize(&trace).unwrap();
-        let deserialized = bincode::deserialize(&serialized).unwrap();
+        let serialized = sp1_codec::encode(&trace).unwrap();
+        let deserialized = sp1_codec::decode(&serialized).unwrap();
 
         assert_eq!(trace, deserialized);
     }

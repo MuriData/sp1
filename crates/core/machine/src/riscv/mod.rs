@@ -2397,18 +2397,18 @@ pub mod tests {
     //     let machine = RiscvAir::machine(config);
     //     let (pk, vk) = machine.setup(&program);
 
-    //     let serialized_pk = bincode::serialize(&pk).unwrap();
+    //     let serialized_pk = sp1_codec::encode(&pk).unwrap();
     //     let deserialized_pk: StarkProvingKey<SP1InnerPcs> =
-    //         bincode::deserialize(&serialized_pk).unwrap();
+    //         sp1_codec::decode(&serialized_pk).unwrap();
     //     assert_eq!(pk.preprocessed_commit, deserialized_pk.preprocessed_commit);
     //     assert_eq!(pk.pc_start_rel, deserialized_pk.pc_start_rel);
     //     assert_eq!(pk.traces, deserialized_pk.traces);
     //     // assert_eq!(pk.data, deserialized_pk.data);
     //     assert_eq!(pk.chip_ordering, deserialized_pk.chip_ordering);
 
-    //     let serialized_vk = bincode::serialize(&vk).unwrap();
+    //     let serialized_vk = sp1_codec::encode(&vk).unwrap();
     //     let deserialized_vk: StarkVerifyingKey<SP1InnerPcs> =
-    //         bincode::deserialize(&serialized_vk).unwrap();
+    //         sp1_codec::decode(&serialized_vk).unwrap();
     //     assert_eq!(vk.pc_start_rel, deserialized_vk.pc_start_rel);
     //     assert_eq!(vk.chip_information.len(), deserialized_vk.chip_information.len());
     //     for (a, b) in vk.chip_information.iter().zip(deserialized_vk.chip_information.iter()) {

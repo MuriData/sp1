@@ -619,7 +619,7 @@ mod test_utils {
 
         let task_id = worker_client.submit_task(TaskType::ProveShard, task).await.unwrap();
         let proof_data = ProofData { task_id, range, proof: proof_artifact };
-        let payload = bincode::serialize(&proof_data).unwrap();
+        let payload = sp1_codec::encode(&proof_data).unwrap();
         core_proofs_tx.send(payload).unwrap();
     }
 

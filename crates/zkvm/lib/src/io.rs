@@ -103,7 +103,7 @@ pub fn read<T: DeserializeOwned>() -> T {
 
     // bincode bytes are also prover-controlled — a corrupt encoding is an
     // invalid hint, not a regular panic.
-    match bincode::deserialize(&vec) {
+    match sp1_codec::decode(&vec) {
         Ok(v) => v,
         Err(_) => halt_invalid_hint(),
     }
@@ -129,7 +129,7 @@ pub fn read<T: DeserializeOwned>() -> T {
 /// ```
 pub fn commit<T: Serialize>(value: &T) {
     let writer = SyscallWriter { fd: FD_PUBLIC_VALUES };
-    bincode::serialize_into(writer, value).expect("serialization failed");
+    sp1_codec::write(writer, value).expect("serialization failed");
 }
 
 /// Commit bytes to the public values stream.
@@ -164,7 +164,7 @@ pub fn commit_slice(buf: &[u8]) {
 /// ```
 pub fn hint<T: Serialize>(value: &T) {
     let writer = SyscallWriter { fd: FD_HINT };
-    bincode::serialize_into(writer, value).expect("serialization failed");
+    sp1_codec::write(writer, value).expect("serialization failed");
 }
 
 /// Hint bytes to the hint stream.

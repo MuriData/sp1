@@ -20,7 +20,7 @@ libc = { workspace = true }
 sp1-primitives = { workspace = true }
 
 [dev-dependencies]
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 
 [features]
 profiling = []

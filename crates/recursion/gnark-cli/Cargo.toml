@@ -13,4 +13,4 @@ rust-version = { workspace = true }
 [dependencies]
 sp1-recursion-gnark-ffi = { workspace = true, features = ["native"] }
 clap = { workspace = true, features = ["derive"] }
-bincode = { workspace = true }
+sp1-codec = { workspace = true }

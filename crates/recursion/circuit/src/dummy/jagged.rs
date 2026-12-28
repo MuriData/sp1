@@ -213,8 +213,8 @@ mod tests {
         for round in round_mles.iter() {
             let (commit, data) = jagged_prover.commit_multilinears(round.clone()).ok().unwrap();
             challenger.observe(commit);
-            let data_bytes = bincode::serialize(&data).unwrap();
-            let data = bincode::deserialize(&data_bytes).unwrap();
+            let data_bytes = sp1_codec::encode(&data).unwrap();
+            let data = sp1_codec::decode(&data_bytes).unwrap();
             prover_data.push(data);
             commitments.push(commit);
         }

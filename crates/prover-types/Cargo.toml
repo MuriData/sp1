@@ -12,7 +12,7 @@ rust-version = { workspace = true }
 
 [dependencies]
 anyhow.workspace = true
-bincode.workspace = true
+sp1-codec.workspace = true
 hashbrown.workspace = true
 mti.workspace = true
 prost.workspace = true

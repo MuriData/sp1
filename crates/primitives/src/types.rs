@@ -34,10 +34,9 @@ impl Buffer {
 
     /// Read the serializable object from the buffer.                                             
     pub fn read<T: Serialize + DeserializeOwned>(&mut self) -> T {
-        let result: T =
-            bincode::deserialize(&self.data[self.ptr..]).expect("failed to deserialize");
-        let nb_bytes = bincode::serialized_size(&result).expect("failed to get serialized size");
-        self.ptr += nb_bytes as usize;
+        let (result, consumed) =
+            sp1_codec::decode_prefix(&self.data[self.ptr..]).expect("failed to deserialize");
+        self.ptr += consumed;
         result
     }
 
@@ -49,7 +48,7 @@ impl Buffer {
     /// Write the serializable object from the buffer.                                            
     pub fn write<T: Serialize>(&mut self, data: &T) {
         let mut tmp = Vec::new();
-        bincode::serialize_into(&mut tmp, data).expect("serialization failed");
+        sp1_codec::write(&mut tmp, data).expect("serialization failed");
         self.data.extend(tmp);
     }
 
@@ -123,8 +122,8 @@ mod tests {
     #[test]
     fn test_elf_serde_roundtrip() {
         for elf in [Elf::Static(&[1, 2, 3]), Elf::from(alloc::vec![4, 5, 6])] {
-            let bytes = bincode::serialize(&elf).unwrap();
-            let decoded: Elf = bincode::deserialize(&bytes).unwrap();
+            let bytes = sp1_codec::encode(&elf).unwrap();
+            let decoded: Elf = sp1_codec::decode(&bytes).unwrap();
             assert!(matches!(decoded, Elf::Dynamic(_)), "{elf:?}");
             assert_eq!(&*decoded, &*elf, "{elf:?}");
         }

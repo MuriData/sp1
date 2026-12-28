@@ -5,7 +5,7 @@ use crate::{Program, SupervisorMode};
 
 #[test]
 fn test_chunk_stops_correctly() {
-    use bincode::serialize;
+    use sp1_codec::encode;
     use sp1_jit::MinimalTrace;
     use test_artifacts::KECCAK256_ELF;
 
@@ -99,7 +99,7 @@ mod differential_tests {
 
     #[test]
     fn test_run_keccak_with_input() {
-        use bincode::serialize;
+        use sp1_codec::encode;
         use test_artifacts::KECCAK256_ELF;
 
         let program = Program::from(&KECCAK256_ELF).unwrap();

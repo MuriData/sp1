@@ -15,7 +15,7 @@ pub struct VerifierRecursionVks {
 
 impl Default for VerifierRecursionVks {
     fn default() -> Self {
-        bincode::deserialize(VERIFIER_VK_DATA_BYTES).unwrap()
+        sp1_codec::decode(VERIFIER_VK_DATA_BYTES).unwrap()
     }
 }
 

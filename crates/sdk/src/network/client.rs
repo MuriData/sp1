@@ -384,7 +384,7 @@ impl NetworkClient {
         let program_uri = self.create_artifact_with_content(ArtifactType::Program, &elf).await?;
 
         // Serialize the verifying key.
-        let vk_encoded = bincode::serialize(&vk)?;
+        let vk_encoded = sp1_codec::encode(&vk)?;
 
         // Send the request.
         self.with_retry(
@@ -632,7 +632,7 @@ impl NetworkClient {
                 let proof_uri =
                     res.proof_uri().ok_or_else(|| anyhow::anyhow!("No proof URI provided"))?;
                 let proof_bytes = self.download_artifact(proof_uri).await?;
-                Some(bincode::deserialize(&proof_bytes).context("Failed to deserialize proof")?)
+                Some(sp1_codec::decode(&proof_bytes).context("Failed to deserialize proof")?)
             }
             _ => None,
         };
@@ -1011,7 +1011,7 @@ impl NetworkClient {
 
         // Serialize and compress the content once before retrying uploads.
         // Using compression level 3 for a good balance of speed and compression ratio.
-        let serialized = bincode::serialize::<T>(item)?;
+        let serialized = sp1_codec::encode::<T>(item)?;
         let compressed = zstd::encode_all(&serialized[..], 3)
             .map_err(|e| anyhow::anyhow!("Failed to compress artifact: {e}"))?;
 

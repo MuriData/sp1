@@ -222,7 +222,7 @@ pub trait ArtifactClient: Send + Sync + Clone + 'static {
     ) -> impl Future<Output = Result<()>> + Send {
         async move {
             let data = await_blocking(move || {
-                let data = bincode::serialize(&item);
+                let data = sp1_codec::encode(&item);
                 drop(item);
                 data
             })
@@ -241,7 +241,7 @@ pub trait ArtifactClient: Send + Sync + Clone + 'static {
         async move {
             let bytes = self.download_raw(artifact, artifact_type).await?;
             let deserialized =
-                tokio::task::spawn_blocking(move || bincode::deserialize(&bytes)).await??;
+                tokio::task::spawn_blocking(move || sp1_codec::decode(&bytes)).await??;
             Ok(deserialized)
         }
     }

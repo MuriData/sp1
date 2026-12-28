@@ -39,7 +39,7 @@ fn benchmark_secp256k1_executors() {
     let initial = words(ProjectivePoint::GENERATOR.double());
 
     for name in ["add", "double", "mixed"] {
-        let input = bincode::serialize(&(name, ITERATIONS, initial, generator)).unwrap();
+        let input = sp1_codec::encode(&(name, ITERATIONS, initial, generator)).unwrap();
         // Independently track P = scalar * G, then use k256 to compute the expected point.
         let mut scalar = Scalar::from(2u64);
         for _ in 0..ITERATIONS {
@@ -51,7 +51,7 @@ fn benchmark_secp256k1_executors() {
             };
         }
         let expected =
-            bincode::serialize(&(words(ProjectivePoint::GENERATOR * scalar), generator)).unwrap();
+            sp1_codec::encode(&(words(ProjectivePoint::GENERATOR * scalar), generator)).unwrap();
         let syscalls = u64::from(ITERATIONS) * if name == "mixed" { 3 } else { 1 };
         // The compiler determines the instruction count; require parity across runs/backends.
         let mut expected_cycles = None;

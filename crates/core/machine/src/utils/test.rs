@@ -157,7 +157,7 @@ pub async fn run_test_core(
 
 //     let proof = prover.prove(&pk, records, &mut challenger, SP1CoreOpts::default()).unwrap();
 //     prove_span.exit();
-//     let nb_bytes = bincode::serialize(&proof).unwrap().len();
+//     let nb_bytes = sp1_codec::encode(&proof).unwrap().len();
 
 //     let mut challenger = prover.config().challenger();
 //     prover.machine().verify(&vk, &proof, &mut challenger)?;

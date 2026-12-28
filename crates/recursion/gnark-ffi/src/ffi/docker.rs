@@ -86,7 +86,7 @@ pub fn prove_plonk_bn254(data_dir: &str, witness_path: &str) -> PlonkBn254Proof 
     let result =
         prove(ProofSystem::Plonk, data_dir, witness_path).expect("failed to prove with docker");
     let deserialized: ProofBn254 =
-        bincode::deserialize(&result).expect("failed to deserialize result");
+        sp1_codec::decode(&result).expect("failed to deserialize result");
     match deserialized {
         ProofBn254::Plonk(proof) => proof,
         _ => panic!("unexpected proof type"),
@@ -97,7 +97,7 @@ pub fn prove_groth16_bn254(data_dir: &str, witness_path: &str) -> Groth16Bn254Pr
     let result =
         prove(ProofSystem::Groth16, data_dir, witness_path).expect("failed to prove with docker");
     let deserialized: ProofBn254 =
-        bincode::deserialize(&result).expect("failed to deserialize result");
+        sp1_codec::decode(&result).expect("failed to deserialize result");
     match deserialized {
         ProofBn254::Groth16(proof) => proof,
         _ => panic!("unexpected proof type"),

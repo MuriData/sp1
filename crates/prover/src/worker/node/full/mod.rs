@@ -434,7 +434,7 @@ mod tests {
 
         let mut file = std::fs::File::create("../verifier/vk-artifacts/verifier_vks.bin")?;
 
-        bincode::serialize_into(&mut file, &recursion_vks)?;
+        sp1_codec::write(&mut file, &recursion_vks)?;
         Ok(())
     }
 
@@ -509,7 +509,7 @@ mod tests {
 
         // Step 1: Load the original vk_map and modify the first entry.
         let original_map: BTreeMap<[SP1Field; DIGEST_SIZE], usize> =
-            bincode::deserialize(include_bytes!("../../../vk_map.bin"))
+            sp1_codec::decode(include_bytes!("../../../vk_map.bin"))
                 .expect("failed to deserialize vk_map.bin");
         tracing::info!("original vk_map has {} entries", original_map.len());
 
@@ -526,7 +526,7 @@ mod tests {
         let vk_map_path = temp_dir.path().join("modified_vk_map.bin");
         {
             let mut file = std::fs::File::create(&vk_map_path)?;
-            bincode::serialize_into(&mut file, &modified_map)?;
+            sp1_codec::write(&mut file, &modified_map)?;
             file.flush()?;
         }
         tracing::info!("wrote modified vk_map to {:?}", vk_map_path);

@@ -284,9 +284,9 @@ async fn test_vkeys() {
     let vk_bytes = include_bytes!("../../prover/wrap_vk.bin");
     let proof_bytes = include_bytes!("../../prover/wrapped_proof.bin");
     let template_vk: MachineVerifyingKey<SP1OuterGlobalContext> =
-        bincode::deserialize(vk_bytes).expect("failed to deserialize vk");
+        sp1_codec::decode(vk_bytes).expect("failed to deserialize vk");
     let template_proof: ShardProof<SP1OuterGlobalContext, SP1PcsProofOuter> =
-        bincode::deserialize(proof_bytes).expect("failed to deserialize proof");
+        sp1_codec::decode(proof_bytes).expect("failed to deserialize proof");
     let groth16_path = try_build_groth16_artifacts_dir(&template_vk, &template_proof)
         .await
         .expect("failed to install groth16 artifacts");

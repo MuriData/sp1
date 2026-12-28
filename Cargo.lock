@@ -1612,6 +1612,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "bincode-next"
+version = "3.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "755bd7906523b247e0b82ea44d5c044a1739711d6064a0983f899d1a3f40e7c9"
+dependencies = [
+ "pastey",
+ "rapidhash",
+ "serde",
+ "unty-next",
+]
+
+[[package]]
 name = "bindgen"
 version = "0.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5238,6 +5250,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
+name = "pastey"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7a28d003a040eac4d70a6c40185593e79451f27a6e870dcdfb90b53fa7b2083b"
+
+[[package]]
 name = "pathdiff"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5861,9 +5879,9 @@ dependencies = [
 
 [[package]]
 name = "rapidhash"
-version = "4.4.1"
+version = "4.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5e48930979c155e2f33aa36ab3119b5ee81332beb6482199a8ecd6029b80b59"
+checksum = "5da7e78a036ce858e8d55b7e7dc8ba3a88b78350fd2155d3591bbd966b58589e"
 dependencies = [
  "rustversion",
 ]
@@ -7268,7 +7286,6 @@ name = "slop-tensor"
 version = "6.10.0"
 dependencies = [
  "arrayvec",
- "bincode",
  "derive-where",
  "itertools 0.14.0",
  "rand 0.8.6",
@@ -7279,6 +7296,7 @@ dependencies = [
  "slop-alloc",
  "slop-baby-bear",
  "slop-matrix",
+ "sp1-codec",
  "thiserror 1.0.69",
  "transpose",
 ]
@@ -7303,7 +7321,6 @@ dependencies = [
 name = "slop-veil"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "derive-where",
  "itertools 0.14.0",
  "rand 0.8.6",
@@ -7327,6 +7344,7 @@ dependencies = [
  "slop-sumcheck",
  "slop-tensor",
  "slop-utils",
+ "sp1-codec",
  "thiserror 1.0.69",
  "tokio",
 ]
@@ -7335,7 +7353,6 @@ dependencies = [
 name = "slop-whir"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "derive-where",
  "itertools 0.14.0",
  "rand 0.8.6",
@@ -7354,6 +7371,7 @@ dependencies = [
  "slop-multilinear",
  "slop-tensor",
  "slop-utils",
+ "sp1-codec",
  "thiserror 1.0.69",
  "tracing",
 ]
@@ -7431,6 +7449,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "sp1-codec"
+version = "6.10.0"
+dependencies = [
+ "bincode-next",
+ "serde",
+]
+
+[[package]]
 name = "sp1-constraint-compiler"
 version = "6.10.0"
 dependencies = [
@@ -7446,7 +7472,6 @@ dependencies = [
 name = "sp1-core-executor"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "cfg-if",
  "deepsize2",
  "elf",
@@ -7468,6 +7493,7 @@ dependencies = [
  "slop-algebra 6.10.0",
  "slop-maybe-rayon",
  "slop-symmetric 6.10.0",
+ "sp1-codec",
  "sp1-curves",
  "sp1-hypercube",
  "sp1-jit",
@@ -7488,12 +7514,12 @@ name = "sp1-core-executor-runner"
 version = "6.10.0"
 dependencies = [
  "base64 0.22.1",
- "bincode",
  "cargo_metadata",
  "hashbrown 0.14.5",
  "hex",
  "libc",
  "sha2 0.10.9 (registry+https://github.com/rust-lang/crates.io-index)",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-core-executor-runner-binary",
  "sp1-core-machine",
@@ -7510,10 +7536,10 @@ dependencies = [
 name = "sp1-core-executor-runner-binary"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "crash-handler",
  "libc",
  "serde",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-jit",
  "tracing-subscriber 0.3.23",
@@ -7523,7 +7549,6 @@ dependencies = [
 name = "sp1-core-machine"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "cfg-if",
  "generic-array 1.1.0",
  "hashbrown 0.14.5",
@@ -7547,6 +7572,7 @@ dependencies = [
  "slop-multilinear",
  "slop-sumcheck",
  "slop-uni-stark",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-core-executor-runner",
  "sp1-curves",
@@ -7572,10 +7598,10 @@ dependencies = [
 name = "sp1-cuda"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "bytes",
  "reqwest",
  "serde",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-core-machine",
  "sp1-hypercube",
@@ -8255,13 +8281,13 @@ dependencies = [
 name = "sp1-jit"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "dynasmrt",
  "hashbrown 0.14.5",
  "libc",
  "memfd",
  "memmap2",
  "serde",
+ "sp1-codec",
  "sp1-primitives 6.10.0",
  "tracing",
  "uuid",
@@ -8271,10 +8297,10 @@ dependencies = [
 name = "sp1-lib"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "elliptic-curve 0.13.8",
  "num-bigint 0.4.6",
  "serde",
+ "sp1-codec",
  "sp1-primitives 6.10.0",
 ]
 
@@ -8296,12 +8322,12 @@ version = "6.10.0"
 dependencies = [
  "anyhow",
  "async-scoped",
- "bincode",
  "clap",
  "dotenv",
  "jiff",
  "rustyline",
  "slop-algebra 6.10.0",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-core-machine",
  "sp1-cuda",
@@ -8320,7 +8346,6 @@ dependencies = [
 name = "sp1-primitives"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "blake3",
  "elf",
  "hex",
@@ -8336,6 +8361,7 @@ dependencies = [
  "slop-poseidon2 6.10.0",
  "slop-primitives 6.10.0",
  "slop-symmetric 6.10.0",
+ "sp1-codec",
 ]
 
 [[package]]
@@ -8367,7 +8393,6 @@ name = "sp1-prover"
 version = "6.10.0"
 dependencies = [
  "anyhow",
- "bincode",
  "clap",
  "dirs",
  "either",
@@ -8395,6 +8420,7 @@ dependencies = [
  "slop-challenger 6.10.0",
  "slop-futures",
  "slop-symmetric 6.10.0",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-core-executor-runner",
  "sp1-core-machine",
@@ -8424,13 +8450,13 @@ version = "6.10.0"
 dependencies = [
  "anyhow",
  "async-scoped",
- "bincode",
  "futures-util",
  "hashbrown 0.14.5",
  "jiff",
  "mti",
  "prost 0.14.4",
  "serde",
+ "sp1-codec",
  "sp1-core-machine",
  "sp1-hypercube",
  "sp1-primitives 6.10.0",
@@ -8445,7 +8471,6 @@ dependencies = [
 name = "sp1-recursion-circuit"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "itertools 0.14.0",
  "rand 0.8.6",
  "rayon",
@@ -8469,6 +8494,7 @@ dependencies = [
  "slop-symmetric 6.10.0",
  "slop-tensor",
  "slop-whir",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-core-machine",
  "sp1-derive",
@@ -8529,8 +8555,8 @@ dependencies = [
 name = "sp1-recursion-gnark-cli"
 version = "6.10.0"
 dependencies = [
- "bincode",
  "clap",
+ "sp1-codec",
  "sp1-recursion-gnark-ffi",
 ]
 
@@ -8539,7 +8565,6 @@ name = "sp1-recursion-gnark-ffi"
 version = "6.10.0"
 dependencies = [
  "anyhow",
- "bincode",
  "bindgen",
  "cfg-if",
  "num-bigint 0.4.6",
@@ -8548,6 +8573,7 @@ dependencies = [
  "sha2 0.10.9 (registry+https://github.com/rust-lang/crates.io-index)",
  "slop-algebra 6.10.0",
  "slop-symmetric 6.10.0",
+ "sp1-codec",
  "sp1-hypercube",
  "sp1-primitives 6.10.0",
  "sp1-recursion-compiler",
@@ -8592,7 +8618,6 @@ dependencies = [
  "aws-config",
  "aws-sdk-kms",
  "backoff",
- "bincode",
  "cfg-if",
  "eventsource-stream",
  "futures",
@@ -8607,6 +8632,7 @@ dependencies = [
  "rustls",
  "serde",
  "sp1-build",
+ "sp1-codec",
  "sp1-core-executor",
  "sp1-core-executor-runner",
  "sp1-core-machine",
@@ -8638,7 +8664,6 @@ dependencies = [
  "ark-ff 0.5.0",
  "ark-groth16",
  "ark-serialize 0.5.0",
- "bincode",
  "blake3",
  "cfg-if",
  "hex",
@@ -8651,6 +8676,7 @@ dependencies = [
  "slop-challenger 6.10.0",
  "slop-primitives 6.10.0",
  "slop-symmetric 6.10.0",
+ "sp1-codec",
  "sp1-hypercube",
  "sp1-primitives 6.10.0",
  "sp1-recursion-executor",
@@ -9717,6 +9743,12 @@ name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+
+[[package]]
+name = "unty-next"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "16062d030850f35054e37746427b9febb74a2f24c9c6dd6fa2d0c13c5f53221e"
 
 [[package]]
 name = "url"

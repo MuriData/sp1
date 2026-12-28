@@ -1204,7 +1204,7 @@ mod tests {
         let elapsed = now.elapsed();
         tracing::debug!("Proof generation took: {:?}", elapsed);
 
-        let proof_bytes = bincode::serialize(&proof).unwrap();
+        let proof_bytes = sp1_codec::encode(&proof).unwrap();
         tracing::debug!("Proof size: {} bytes", proof_bytes.len());
 
         let verifier = Verifier::new(

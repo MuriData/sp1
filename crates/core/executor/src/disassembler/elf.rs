@@ -213,7 +213,7 @@ impl Elf {
             .and_then(|section| {
                 let binary = &input[(section.sh_offset as usize)
                     ..((section.sh_offset + section.sh_size) as usize)];
-                bincode::deserialize(binary).ok()
+                sp1_codec::decode(binary).ok()
             })
             .unwrap_or_else(Default::default);
 

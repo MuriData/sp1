@@ -11,7 +11,7 @@ use sp1_verifier::SP1ProofMode;
 pub(crate) fn sp1_dump(elf: &[u8], stdin: &SP1Stdin) {
     if std::env::var("SP1_DUMP").is_ok_and(|v| v == "1" || v.eq_ignore_ascii_case("true")) {
         std::fs::write("program.bin", elf).unwrap();
-        let stdin = bincode::serialize(&stdin).unwrap();
+        let stdin = sp1_codec::encode(&stdin).unwrap();
         std::fs::write("stdin.bin", stdin.clone()).unwrap();
 
         tracing::info!("Dumped program.bin and stdin.bin.");

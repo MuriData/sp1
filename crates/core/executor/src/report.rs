@@ -178,8 +178,8 @@ mod tests {
     #[test]
     fn execution_report_bincode_round_trip() {
         let report = populated_report();
-        let bytes = bincode::serialize(&report).expect("serialize");
-        let decoded: ExecutionReport = bincode::deserialize(&bytes).expect("deserialize");
+        let bytes = sp1_codec::encode(&report).expect("serialize");
+        let decoded: ExecutionReport = sp1_codec::decode(&bytes).expect("deserialize");
         assert_eq!(report, decoded);
     }
 
@@ -195,7 +195,7 @@ mod tests {
         assert_eq!(report, json);
 
         let bin: ExecutionReport =
-            bincode::deserialize(&bincode::serialize(&report).expect("ser")).expect("de");
+            sp1_codec::decode(&sp1_codec::encode(&report).expect("ser")).expect("de");
         assert_eq!(report, bin);
     }
 }

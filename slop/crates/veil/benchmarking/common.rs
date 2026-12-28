@@ -13,7 +13,7 @@ pub use slop_algebra::AbstractField;
 pub use slop_challenger::{CanObserve, IopCtx};
 pub use slop_sumcheck::{partially_verify_sumcheck_proof, reduce_sumcheck_to_evaluation};
 
-use bincode::serialized_size;
+use sp1_codec::encoded_size;
 use slop_basefold::{BasefoldVerifier, FriConfig};
 use slop_basefold_prover::BasefoldProver;
 use slop_commit::{Message, Rounds};
@@ -285,9 +285,9 @@ pub fn run_standard_hadamard(
         ([commitment_1, commitment_2], sumcheck_proof, pcs_proof, prover_start.elapsed())
     };
 
-    let commitment_bytes: u64 = commitments.iter().map(|c| serialized_size(c).unwrap()).sum();
-    let sumcheck_bytes = serialized_size(&sumcheck_proof).unwrap();
-    let pcs_bytes = serialized_size(&pcs_proof).unwrap();
+    let commitment_bytes: u64 = commitments.iter().map(|c| encoded_size(c).unwrap()).sum();
+    let sumcheck_bytes = encoded_size(&sumcheck_proof).unwrap();
+    let pcs_bytes = encoded_size(&pcs_proof).unwrap();
     let proof_bytes = commitment_bytes + sumcheck_bytes + pcs_bytes;
 
     let verifier_time = {
@@ -371,7 +371,7 @@ pub fn run_zk_hadamard(
         (zkproof, prover_start.elapsed())
     };
 
-    let proof_bytes = serialized_size(&zkproof).unwrap();
+    let proof_bytes = encoded_size(&zkproof).unwrap();
 
     let verifier_time = {
         let verifier_start = Instant::now();

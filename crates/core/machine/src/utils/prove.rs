@@ -314,7 +314,7 @@ pub enum SP1CoreProverError {
     #[error("io error: {0}")]
     IoError(io::Error),
     #[error("serialization error: {0}")]
-    SerializationError(bincode::Error),
+    SerializationError(sp1_codec::EncodeError),
 }
 
 impl From<ExecutionError> for SP1CoreProverError {

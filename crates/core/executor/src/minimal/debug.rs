@@ -537,7 +537,7 @@ pub fn dump_elf_syscall(
         let (mut loaded_functions, stack) = ctx.maybe_dump_profiler_data();
         std::mem::swap(&mut funcs, &mut loaded_functions);
 
-        let stack_binary = bincode::serialize(&stack).expect("encode stack via bincode");
+        let stack_binary = sp1_codec::encode(&stack).expect("encode stack via bincode");
         custom_sections.push((
             sp1_primitives::consts::PROFILER_STACK_CUSTOM_SECTION_NAME.to_string(),
             stack_binary,

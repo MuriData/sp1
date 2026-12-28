@@ -906,8 +906,8 @@ mod tests {
     #[test]
     fn test_tensor_bincode_round_trip() {
         let tensor = Tensor::<u32>::from(buffer![1, 2, 3, 4]).reshape([2, 2]);
-        let serialized = bincode::serialize(&tensor).unwrap();
-        let deserialized: Tensor<u32> = bincode::deserialize(&serialized).unwrap();
+        let serialized = sp1_codec::encode(&tensor).unwrap();
+        let deserialized: Tensor<u32> = sp1_codec::decode(&serialized).unwrap();
         assert_eq!(deserialized, tensor);
     }
 
@@ -917,16 +917,16 @@ mod tests {
             storage: buffer![1, 2, 3, 4, 5],
             dimensions: Dimensions::try_from([2, 2]).unwrap(),
         };
-        let serialized = bincode::serialize(&tensor).unwrap();
-        assert!(bincode::deserialize::<Tensor<u32>>(&serialized).is_err());
+        let serialized = sp1_codec::encode(&tensor).unwrap();
+        assert!(sp1_codec::decode::<Tensor<u32>>(&serialized).is_err());
     }
 
     #[test]
     fn test_tensor_bincode_rejects_truncated_storage() {
         let tensor =
             Tensor { storage: buffer![1, 2, 3], dimensions: Dimensions::try_from([2, 2]).unwrap() };
-        let serialized = bincode::serialize(&tensor).unwrap();
-        assert!(bincode::deserialize::<Tensor<u32>>(&serialized).is_err());
+        let serialized = sp1_codec::encode(&tensor).unwrap();
+        assert!(sp1_codec::decode::<Tensor<u32>>(&serialized).is_err());
     }
 
     #[test]

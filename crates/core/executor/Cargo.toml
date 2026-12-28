@@ -27,7 +27,7 @@ serde_json = { workspace = true }
 elf = { workspace = true }
 rrs-lib = { workspace = true }
 eyre = { workspace = true }
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 hashbrown = { workspace = true, features = ["serde", "inline-more"] }
 itertools = { workspace = true }
 num = { workspace = true }

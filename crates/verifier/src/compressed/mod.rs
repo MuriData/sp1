@@ -1,8 +1,6 @@
 // TODO: After finalizing vkeys, decide on a vkey verification solution. Then, clean up the
 // constants and error enum in this file and update sp1_prover::tests::sp1_verifier_valid.
 
-use alloc::boxed::Box;
-
 use sp1_hypercube::{MachineVerifierConfigError, SP1InnerPcs, VcsError};
 use sp1_primitives::{SP1Field, SP1GlobalContext};
 use strum::IntoDiscriminant;
@@ -26,9 +24,9 @@ pub enum CompressedError {
     #[error("invalid proof type")]
     InvalidProofType(SP1ProofMode),
     #[error("failed to deserialize proof: {0}")]
-    DeserializeProof(Box<bincode::ErrorKind>),
+    DeserializeProof(sp1_codec::DecodeError),
     #[error("failed to deserialize vkey hash: {0}")]
-    DeserializeVkeyHash(Box<bincode::ErrorKind>),
+    DeserializeVkeyHash(sp1_codec::DecodeError),
     #[error("failed to verify proof: {0}")]
     ProofRejected(#[from] MachineVerifierConfigError<SP1GlobalContext, SP1InnerPcs>),
     #[error("given public values do not match the commitment in the proof")]
@@ -63,9 +61,9 @@ impl SP1CompressedVerifierRaw {
     /// use sp1_sdk::{HashableKey, ProverClient, SP1Proof};
     /// let client = ProverClient::builder().cpu().build();
     /// let (pk, vk) = client.setup(ELF);
-    /// let sp1_vkey_hash = bincode::serialize(&vk.hash_babybear()).unwrap();
+    /// let sp1_vkey_hash = sp1_codec::encode(&vk.hash_babybear()).unwrap();
     /// let proof = match client.prove(&pk, &stdin).compressed().run().unwrap().proof {
-    ///     SP1Proof::Compressed(proof) => bincode::serialize(&proof),
+    ///     SP1Proof::Compressed(proof) => sp1_codec::encode(&proof),
     ///     _ => unreachable!("expected compressed proof"),
     /// };
     /// ```
@@ -75,9 +73,9 @@ impl SP1CompressedVerifierRaw {
         sp1_vkey_hash: &[u8],
     ) -> Result<(), CompressedError> {
         let recursion_proof: SP1Proof =
-            bincode::deserialize(proof).map_err(CompressedError::DeserializeProof)?;
+            sp1_codec::decode(proof).map_err(CompressedError::DeserializeProof)?;
         let vkey_hash: [SP1Field; 8] =
-            bincode::deserialize(sp1_vkey_hash).map_err(CompressedError::DeserializeVkeyHash)?;
+            sp1_codec::decode(sp1_vkey_hash).map_err(CompressedError::DeserializeVkeyHash)?;
 
         let verifier = SP1CompressedVerifier::new();
 
@@ -108,17 +106,17 @@ impl SP1CompressedVerifierRaw {
     /// use sp1_sdk::{HashableKey, ProverClient, SP1Proof};
     /// let client = ProverClient::builder().cpu().build();
     /// let (pk, vk) = client.setup(ELF);
-    /// let sp1_vkey_hash = bincode::serialize(&vk.hash_babybear()).unwrap();
+    /// let sp1_vkey_hash = sp1_codec::encode(&vk.hash_babybear()).unwrap();
     /// let proof = match client.prove(&pk, &stdin).compressed().run().unwrap().proof {
-    ///     SP1Proof::Compressed(proof) => bincode::serialize(&proof),
+    ///     SP1Proof::Compressed(proof) => sp1_codec::encode(&proof),
     ///     _ => unreachable!("expected compressed proof"),
     /// };
     /// ```
     pub fn verify(proof: &[u8], sp1_vkey_hash: &[u8]) -> Result<(), CompressedError> {
         let recursion_proof: SP1Proof =
-            bincode::deserialize(proof).map_err(CompressedError::DeserializeProof)?;
+            sp1_codec::decode(proof).map_err(CompressedError::DeserializeProof)?;
         let vkey_hash: [SP1Field; 8] =
-            bincode::deserialize(sp1_vkey_hash).map_err(CompressedError::DeserializeVkeyHash)?;
+            sp1_codec::decode(sp1_vkey_hash).map_err(CompressedError::DeserializeVkeyHash)?;
 
         let verifier = SP1CompressedVerifier::new();
 

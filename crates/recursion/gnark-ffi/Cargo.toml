@@ -23,7 +23,7 @@ tracing = { workspace = true }
 tempfile = { workspace = true }
 num-bigint = { workspace = true }
 cfg-if = { workspace = true }
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 anyhow = { workspace = true }
 sha2 = { workspace = true }
 

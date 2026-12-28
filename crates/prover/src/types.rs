@@ -24,12 +24,12 @@ pub struct SP1ProofWithMetadata<P: Clone> {
 
 impl<P: Serialize + DeserializeOwned + Clone> SP1ProofWithMetadata<P> {
     pub fn save(&self, path: impl AsRef<Path>) -> Result<()> {
-        bincode::serialize_into(File::create(path).expect("failed to open file"), self)
+        sp1_codec::write(File::create(path).expect("failed to open file"), self)
             .map_err(Into::into)
     }
 
     pub fn load(path: impl AsRef<Path>) -> Result<Self> {
-        bincode::deserialize_from(File::open(path).expect("failed to open file"))
+        sp1_codec::read(File::open(path).expect("failed to open file"))
             .map_err(Into::into)
     }
 }

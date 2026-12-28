@@ -23,7 +23,7 @@ sp1-primitives = { workspace = true }
 sp1-cuda = { workspace = true }
 slop-algebra = { workspace = true }
 clap = { workspace = true, features = ["derive"] }
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 async-scoped = { workspace = true }
 thiserror = { workspace = true }

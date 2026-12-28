@@ -53,7 +53,7 @@ impl<W: WorkerClient, T: Serialize> MessageSender<W, T> {
     }
 
     pub async fn send(&self, message: T) -> anyhow::Result<()> {
-        let payload = bincode::serialize(&message)?;
+        let payload = sp1_codec::encode(&message)?;
         self.worker_client.send_task_message(&self.task_id, payload).await
     }
 }

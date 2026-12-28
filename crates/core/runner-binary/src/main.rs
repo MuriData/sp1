@@ -65,7 +65,7 @@ fn main() {
         .init();
 
     let mut reader = BufReader::new(io::stdin().lock());
-    let input: Input = bincode::deserialize_from(&mut reader).expect("deserializing input");
+    let input: Input = sp1_codec::read(&mut reader).expect("deserializing input");
 
     let transpiler =
         MinimalTranspiler::new(input.max_memory_size, input.is_debug, input.max_trace_size);
@@ -115,6 +115,6 @@ fn main() {
 
     let stdout = io::stdout();
     let mut writer = BufWriter::new(stdout.lock());
-    bincode::serialize_into(&mut writer, &output).expect("serialize output");
+    sp1_codec::write(&mut writer, &output).expect("serialize output");
     writer.flush().expect("flush");
 }

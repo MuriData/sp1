@@ -97,7 +97,7 @@ impl ExecutionState {
     /// Save the execution state to a file.
     pub fn save(&self, file: &mut File) -> std::io::Result<()> {
         let mut writer = std::io::BufWriter::new(file);
-        bincode::serialize_into(&mut writer, self).unwrap();
+        sp1_codec::write(&mut writer, self).unwrap();
         writer.flush()?;
         writer.seek(std::io::SeekFrom::Start(0))?;
         Ok(())

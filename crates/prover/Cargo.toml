@@ -33,7 +33,7 @@ sp1-core-executor-runner = { workspace = true }
 sp1-primitives = { workspace = true }
 slop-algebra = { workspace = true }
 slop-bn254 = { workspace = true }
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 serde = { workspace = true, features = ["derive", "rc"] }
 itertools = { workspace = true }
 tracing = { workspace = true }

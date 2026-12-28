@@ -18,7 +18,7 @@ categories = { workspace = true }
 rust-version = { workspace = true }
 
 [dependencies]
-bincode = { workspace = true }
+sp1-codec = { workspace = true }
 blake3 = { workspace = true }
 elf = { workspace = true }
 hex = { workspace = true }

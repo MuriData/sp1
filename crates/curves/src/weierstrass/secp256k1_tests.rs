@@ -1,7 +1,7 @@
 use super::*;
 use elliptic_curve::Field;
-use k256::{elliptic_curve::sec1::ToEncodedPoint, ProjectivePoint as K256ProjectivePoint, Scalar};
-use rand::{rngs::StdRng, SeedableRng};
+use k256::{elliptic_curve::sec1::ToSec1Point, ProjectivePoint as K256ProjectivePoint, Scalar};
+use rand10::{rngs::StdRng, SeedableRng};
 use std::{hint::black_box, time::Instant};
 
 type Point = AffinePoint<SwCurve<Secp256k1Parameters>>;
@@ -14,19 +14,17 @@ impl AffinePoint<SwCurve<Secp256k1Parameters>> {
         let other_bytes = other.to_sec1_uncompressed();
 
         let this: K256AffinePoint =
-            K256AffinePoint::from_encoded_point(&EncodedPoint::from_bytes(this_bytes).unwrap())
-                .unwrap();
+            K256AffinePoint::from_sec1_point(&Sec1Point::from_bytes(this_bytes).unwrap()).unwrap();
         let this = K256ProjectivePoint::from(this);
 
         let other =
-            K256AffinePoint::from_encoded_point(&EncodedPoint::from_bytes(other_bytes).unwrap())
-                .unwrap();
+            K256AffinePoint::from_sec1_point(&Sec1Point::from_bytes(other_bytes).unwrap()).unwrap();
         let other = K256ProjectivePoint::from(other);
 
         let result = this + other;
         let result = result.to_affine();
         // Save it as a uncompressed point
-        let result_bytes = result.to_encoded_point(false);
+        let result_bytes = result.to_sec1_point(false);
         let result_bytes = result_bytes.as_bytes();
 
         // Skip the first byte which is the compression flag
@@ -39,8 +37,7 @@ impl AffinePoint<SwCurve<Secp256k1Parameters>> {
     pub fn reference_double(&self) -> Self {
         let this_bytes = self.to_sec1_uncompressed();
         let this =
-            K256AffinePoint::from_encoded_point(&EncodedPoint::from_bytes(this_bytes).unwrap())
-                .unwrap();
+            K256AffinePoint::from_sec1_point(&Sec1Point::from_bytes(this_bytes).unwrap()).unwrap();
 
         let this = K256ProjectivePoint::from(this);
 
@@ -48,7 +45,7 @@ impl AffinePoint<SwCurve<Secp256k1Parameters>> {
         let result = result.to_affine();
 
         // Save it as a uncompressed point
-        let result_bytes = result.to_encoded_point(false);
+        let result_bytes = result.to_sec1_point(false);
         let result_bytes = result_bytes.as_bytes();
 
         // Skip the first byte which is the compression flag
@@ -60,7 +57,7 @@ impl AffinePoint<SwCurve<Secp256k1Parameters>> {
 }
 
 fn from_projective(point: K256ProjectivePoint) -> Point {
-    let encoded = point.to_affine().to_encoded_point(false);
+    let encoded = point.to_affine().to_sec1_point(false);
     Point::new(
         BigUint::from_bytes_be(encoded.x().unwrap()),
         BigUint::from_bytes_be(encoded.y().unwrap()),

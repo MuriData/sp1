@@ -3,13 +3,13 @@
 
 use std::str::FromStr;
 
-use elliptic_curve::{sec1::ToEncodedPoint, subtle::Choice};
+use elliptic_curve::{sec1::ToSec1Point, subtle::Choice};
 use generic_array::GenericArray;
 use num::{
     traits::{FromBytes, ToBytes},
     BigUint,
 };
-use p256::{elliptic_curve::point::DecompressPoint, FieldElement};
+use p256::elliptic_curve::point::DecompressPoint;
 use serde::{Deserialize, Serialize};
 use typenum::{U32, U62};
 
@@ -18,6 +18,8 @@ use crate::{
     params::{FieldParameters, NumLimbs},
     AffinePoint, CurveType, EllipticCurve, EllipticCurveParameters,
 };
+
+type FieldElement = <p256::NistP256 as elliptic_curve::hazmat::FieldArithmetic>::FieldElement;
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 /// Secp256r1 curve parameter
@@ -99,9 +101,12 @@ impl WeierstrassParameters for Secp256r1Parameters {
 }
 
 pub fn secp256r1_decompress<E: EllipticCurve>(bytes_be: &[u8], sign: u32) -> AffinePoint<E> {
-    let computed_point =
-        p256::AffinePoint::decompress(bytes_be.into(), Choice::from(sign as u8)).unwrap();
-    let point = computed_point.to_encoded_point(false);
+    let computed_point = p256::AffinePoint::decompress(
+        bytes_be.try_into().expect("32-byte x coordinate"),
+        Choice::from(sign as u8),
+    )
+    .unwrap();
+    let point = computed_point.to_sec1_point(false);
 
     let x = BigUint::from_bytes_be(point.x().unwrap());
     let y = BigUint::from_bytes_be(point.y().unwrap());

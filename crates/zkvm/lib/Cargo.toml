@@ -16,7 +16,7 @@ serde = { workspace = true, features = ["derive"] }
 sp1-primitives = { workspace = true }
 
 # ecdsa
-elliptic-curve = { workspace = true, features = [
+elliptic-curve = { version = "0.13.8", features = [
     "hazmat",
     "sec1",
     "ecdh",

@@ -14,8 +14,8 @@ use std::{
 };
 
 use anyhow::Context;
-use chrono::Utc;
 use clap::{Args, Parser, Subcommand, ValueEnum};
+use jiff::Timestamp;
 use rustyline::{error::ReadlineError, history::FileHistory, Editor};
 use sp1_core_machine::io::SP1Stdin;
 use sp1_perf::{get_input, get_program};
@@ -50,7 +50,7 @@ impl CsvLogger {
         let line = format!(
             "{ts},{program},{param},{mode},{cycles},{gas},{elf_bytes},\
              {execute:.6},{setup:.6},{prove:.6},{khz:.3},{mgas:.3}\n",
-            ts = Utc::now().to_rfc3339(),
+            ts = Timestamp::now().to_string(),
             program = csv_escape(&m.program),
             param = csv_escape(&m.param),
             mode = m.mode.as_str(),

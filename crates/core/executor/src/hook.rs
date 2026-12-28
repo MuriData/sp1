@@ -146,8 +146,10 @@ mod ecrecover {
 
     pub(super) fn handle_secp256k1(r: [u8; 32], alpha: [u8; 32], r_y_is_odd: bool) -> Vec<Vec<u8>> {
         use k256::{
-            elliptic_curve::ff::PrimeField, FieldElement as K256FieldElement, Scalar as K256Scalar,
+            elliptic_curve::{ff::PrimeField, hazmat::FieldArithmetic},
+            Scalar as K256Scalar,
         };
+        type K256FieldElement = <k256::Secp256k1 as FieldArithmetic>::FieldElement;
 
         let r = K256FieldElement::from_bytes(&r.into()).unwrap();
         debug_assert!(!bool::from(r.is_zero()), "r should not be zero");
@@ -177,8 +179,10 @@ mod ecrecover {
 
     pub(super) fn handle_secp256r1(r: [u8; 32], alpha: [u8; 32], r_y_is_odd: bool) -> Vec<Vec<u8>> {
         use p256::{
-            elliptic_curve::ff::PrimeField, FieldElement as P256FieldElement, Scalar as P256Scalar,
+            elliptic_curve::{ff::PrimeField, hazmat::FieldArithmetic},
+            Scalar as P256Scalar,
         };
+        type P256FieldElement = <p256::NistP256 as FieldArithmetic>::FieldElement;
 
         let r = P256FieldElement::from_bytes(&r.into()).unwrap();
         debug_assert!(!bool::from(r.is_zero()), "r should not be zero");

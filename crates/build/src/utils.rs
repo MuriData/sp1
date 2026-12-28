@@ -1,11 +1,10 @@
 use std::path::Path;
 
 use cargo_metadata::Metadata;
-use chrono::Local;
+use jiff::Zoned;
 
 pub(crate) fn current_datetime() -> String {
-    let now = Local::now();
-    now.format("%Y-%m-%d %H:%M:%S").to_string()
+    Zoned::now().strftime("%Y-%m-%d %H:%M:%S").to_string()
 }
 
 /// Re-run the cargo command if the Cargo.toml or Cargo.lock file changes.

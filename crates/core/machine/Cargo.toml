@@ -40,7 +40,7 @@ typenum = { workspace = true }
 
 num_cpus = { workspace = true }
 tracing = { workspace = true }
-tracing-forest = { workspace = true, features = ["ansi", "smallvec"] }
+tracing-forest.workspace = true
 tracing-subscriber = { workspace = true, features = ["std", "env-filter"] }
 strum = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }

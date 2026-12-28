@@ -1,4 +1,4 @@
-use chrono::prelude::*;
+use jiff::Timestamp;
 use std::{env, path::Path};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -21,7 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Err(_) => "unknown".to_string(),
     };
 
-    let pretty_time = Utc::now().format("%Y-%m-%dT%H:%M:%S");
+    let pretty_time = Timestamp::now().strftime("%Y-%m-%dT%H:%M:%S");
     let version_string = format!("{} {}", git_sha, pretty_time);
     println!("cargo:rustc-env=BUILD_VERSION={}", version_string);
     Ok(())

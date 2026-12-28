@@ -4,7 +4,7 @@
 use std::{sync::Arc, time::Instant};
 
 use sp1_curves::{
-    k256::{elliptic_curve::sec1::ToEncodedPoint, ProjectivePoint, Scalar},
+    k256::{elliptic_curve::sec1::ToSec1Point, ProjectivePoint, Scalar},
     weierstrass::secp256k1::Secp256k1,
     AffinePoint, BigUint,
 };
@@ -25,7 +25,7 @@ fn benchmark_secp256k1_executors() {
     let label = std::env::var("SECP256K1_BENCH_LABEL").unwrap_or_else(|_| "current".into());
     let program = Arc::new(Program::from(&SECP256K1_BENCH_ELF).unwrap());
     let words = |point: ProjectivePoint| -> [u64; 8] {
-        let encoded = point.to_affine().to_encoded_point(false);
+        let encoded = point.to_affine().to_sec1_point(false);
         AffinePoint::<Secp256k1>::new(
             BigUint::from_bytes_be(encoded.x().unwrap()),
             BigUint::from_bytes_be(encoded.y().unwrap()),

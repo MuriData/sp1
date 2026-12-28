@@ -1,4 +1,4 @@
-use elliptic_curve::sec1::FromEncodedPoint;
+use elliptic_curve::sec1::FromSec1Point;
 use generic_array::GenericArray;
 use num::{BigUint, Zero};
 use secp256k1::Secp256k1Parameters;
@@ -19,7 +19,8 @@ pub mod bn254;
 pub mod secp256k1;
 pub mod secp256r1;
 
-use k256::{AffinePoint as K256AffinePoint, EncodedPoint, FieldElement};
+use k256::{AffinePoint as K256AffinePoint, Sec1Point};
+type FieldElement = <k256::Secp256k1 as elliptic_curve::hazmat::FieldArithmetic>::FieldElement;
 
 #[cfg(test)]
 mod secp256k1_tests;
@@ -212,9 +213,9 @@ impl EllipticCurve for SwCurve<Secp256k1Parameters> {
 
 impl AffinePoint<SwCurve<Secp256k1Parameters>> {
     fn k256_coordinates(&self) -> (FieldElement, FieldElement) {
-        let encoded = EncodedPoint::from_bytes(self.to_sec1_uncompressed()).unwrap();
+        let encoded = Sec1Point::from_bytes(self.to_sec1_uncompressed()).unwrap();
         // Preserve SEC1's canonical-coordinate and curve-membership checks.
-        K256AffinePoint::from_encoded_point(&encoded).unwrap();
+        let _ = K256AffinePoint::from_sec1_point(&encoded).unwrap();
         (
             FieldElement::from_bytes(encoded.x().unwrap()).unwrap(),
             FieldElement::from_bytes(encoded.y().unwrap()).unwrap(),

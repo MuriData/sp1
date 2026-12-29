@@ -76,10 +76,9 @@ pub fn verify_tee_proof(
     // Compute the message digest.
     let message_digest = alloy_primitives::keccak256(&bytes);
 
-    // Parse the signature.
+    // The recovery byte precedes the two signature scalars.
     let signature =
-        k256::ecdsa::Signature::from_bytes(tee_proof[5..69].into()).expect("Invalid signature");
-    // The recovery id is the last byte of the signature minus 27.
+        k256::ecdsa::Signature::from_slice(&tee_proof[5..69]).expect("Invalid signature");
     let recovery_id =
         k256::ecdsa::RecoveryId::from_byte(tee_proof[4] - 27).expect("Invalid recovery id");
 
@@ -90,7 +89,9 @@ pub fn verify_tee_proof(
         recovery_id,
     )
     .unwrap();
-    let address = alloy_primitives::Address::from_public_key(&signer);
+    // Alloy hashes the uncompressed coordinates without the SEC1 prefix.
+    let point = signer.to_sec1_point(false);
+    let address = alloy_primitives::Address::from_raw_public_key(&point.as_bytes()[1..]);
 
     // Verify the proof.
     if signers.contains(&address) {

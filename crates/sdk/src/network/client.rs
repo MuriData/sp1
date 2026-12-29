@@ -191,7 +191,7 @@ impl NetworkClient {
         let _ = rustls::crypto::ring::default_provider().install_default();
         let client = reqwest::Client::builder()
             .pool_max_idle_per_host(0)
-            .pool_idle_timeout(Duration::from_secs(240))
+            .pool_idle_timeout(Duration::from_mins(4))
             .build()
             .unwrap();
         Self {

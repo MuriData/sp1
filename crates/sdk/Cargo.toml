@@ -67,7 +67,7 @@ zstd = { workspace = true, optional = true }
 num-bigint = { workspace = true }
 # TEE Dependencies
 k256 = { workspace = true, features = ["serde"] } # Signing
-eventsource-stream = { workspace = true }         # SSE Extenstion for reqwest
+eventsource-stream = { workspace = true, optional = true }
 
 [target.'cfg(target_os = "ios")'.dependencies]
 tonic = { workspace = true, features = [
@@ -100,6 +100,7 @@ network = [
   "dep:alloy-primitives",
   "dep:reqwest",
   "dep:reqwest-middleware",
+  "dep:eventsource-stream",
   "dep:tonic",
   "dep:tonic-prost",
   "dep:backoff",
